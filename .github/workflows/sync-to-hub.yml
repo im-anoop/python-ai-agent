@@ -1,0 +1,26 @@
+
+name: Deploy Python AI Agent to Hugging Face
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout our GitHub repository
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      # Deploy to Hugging Face Spaces
+      - name: Sync to Hugging Face
+        uses: huggingface/hub-sync@v0.4.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: imaibutnotreal/python-ai-agent
+          hf_token: ${{ secrets.HF_TOKEN }}
