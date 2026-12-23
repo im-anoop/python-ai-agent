@@ -18,7 +18,7 @@ class GeminiAgent:
         self.client = genai.Client(api_key=api_key)
 
         # Model used in our learning projects
-        self.model = "gemini-3-neon"
+        self.model = "gemini-3.5-flash-lite"
 
     def get_response(self, user_message):
 
