@@ -24,12 +24,11 @@ demo = gr.ChatInterface(
     ]
 )
 
-# Render requires the app to listen on 0.0.0.0
-# PORT is provided automatically by Render
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 10000))
 
     demo.launch(
         server_name="0.0.0.0",
-        server_port=port
+        server_port=port,
+        share=False
     )
