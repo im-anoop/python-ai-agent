@@ -1,24 +1,18 @@
 
+import os
 import gradio as gr
 
 from agent.gemini_agent import GeminiAgent
 
-
-# Initialize our Gemini agent
+# Initialize our Gemini AI Agent
 agent = GeminiAgent()
 
-
-# Function called whenever a user sends a message
+# This function receives the user's message and returns Gemini's response
 def chat(message, history):
-
-    # Send message to Gemini agent
     response = agent.get_response(message)
-
-    # Return response to Gradio
     return response
 
-
-# Create the chat interface
+# Create the Gradio chat interface
 demo = gr.ChatInterface(
     fn=chat,
     title="Python AI Agent",
@@ -30,7 +24,12 @@ demo = gr.ChatInterface(
     ]
 )
 
-
-# Start the application
+# Render requires the app to listen on 0.0.0.0
+# PORT is provided automatically by Render
 if __name__ == "__main__":
-    demo.launch()
+    port = int(os.environ.get("PORT", 10000))
+
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=port
+    )
